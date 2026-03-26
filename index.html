@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carolina Rabstein — GrowthMinds</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple: #A855F7; --purple-dark: #7C3AED; --teal: #00D4C8; --teal-dark: #00A89E;
+    --bg: #FAFAF8; --surface: #FFFFFF; --surface2: #F2F1EE;
+    --text: #1A1A1A; --muted: #6B6A65; --border: rgba(0,0,0,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,250,248,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-size: 18px; font-weight: 700; color: var(--purple); text-decoration: none; }
+  .nav-logo span { font-weight: 300; color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { text-decoration: none; font-size: 13px; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--purple); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 48px 80px; max-width: 1200px; margin: 0 auto; }
+  .hero-content { max-width: 680px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(168,85,247,0.08); color: var(--purple); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  h1 { font-family: 'DM Serif Display', serif; font-size: 64px; line-height: 1.08; letter-spacing: -1px; color: var(--text); margin-bottom: 24px; }
+  h1 em { font-style: italic; color: var(--purple); }
+  .hero-sub { font-size: 18px; color: var(--muted); line-height: 1.7; margin-bottom: 40px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--purple); color: white; text-decoration: none; padding: 14px 28px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--purple-dark); transform: translateY(-1px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); text-decoration: none; padding: 14px 28px; border-radius: 10px; font-size: 14px; font-weight: 500; border: 1px solid var(--border); transition: all 0.2s; }
+  .btn-secondary:hover { border-color: var(--purple); color: var(--purple); }
+  .hero-stats { display: flex; gap: 48px; margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border); }
+  .stat-value { font-size: 36px; font-weight: 700; color: var(--purple); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 13px; color: var(--muted); }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-size: 11px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 42px; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
+  .section-sub { font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 52px; }
+
+  /* ABOUT */
+  #about { background: var(--surface); border-radius: 24px; max-width: 1200px; margin: 0 auto 0; padding: 80px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-tag { display: inline-block; background: rgba(0,212,200,0.1); color: var(--teal-dark); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px; }
+  .about-text h2 { font-family: 'DM Serif Display', serif; font-size: 38px; line-height: 1.2; margin-bottom: 20px; }
+  .about-text p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .about-highlights { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .highlight { display: flex; align-items: flex-start; gap: 14px; }
+  .highlight-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); margin-top: 6px; flex-shrink: 0; }
+  .highlight p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .highlight strong { color: var(--text); }
+  .about-card { background: var(--bg); border-radius: 16px; padding: 36px; }
+  .about-card .name { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text); margin-bottom: 4px; }
+  .about-card .role { font-size: 14px; color: var(--purple); font-weight: 600; margin-bottom: 24px; }
+  .about-card .companies { display: flex; flex-direction: column; gap: 10px; }
+  .company-tag { font-size: 13px; color: var(--muted); padding: 8px 14px; background: white; border-radius: 8px; border: 1px solid var(--border); }
+
+  /* DASHBOARDS */
+  .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .dash-card { background: var(--surface); border-radius: 16px; padding: 28px; border: 1px solid var(--border); text-decoration: none; color: inherit; transition: all 0.25s; display: block; }
+  .dash-card:hover { border-color: var(--purple); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(168,85,247,0.12); }
+  .dash-number { font-size: 11px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+  .dash-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+  .dash-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .dash-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 100px; background: rgba(168,85,247,0.08); color: var(--purple); }
+  .tag.teal { background: rgba(0,212,200,0.08); color: var(--teal-dark); }
+  .dash-arrow { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--purple); font-weight: 600; }
+
+  /* MARKETS */
+  .markets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .market-card { background: var(--surface); border-radius: 16px; padding: 32px; border: 1px solid var(--border); }
+  .market-icon { font-size: 28px; margin-bottom: 16px; }
+  .market-title { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .market-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .market-badge { display: inline-block; margin-top: 16px; font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 10px; border-radius: 100px; border: 1px solid var(--border); }
+
+  /* METHODOLOGY */
+  .method-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .method-step { background: var(--surface); border-radius: 16px; padding: 32px; border: 1px solid var(--border); position: relative; }
+  .step-num { font-size: 48px; font-weight: 700; color: rgba(168,85,247,0.12); line-height: 1; margin-bottom: 16px; }
+  .step-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .step-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .step-items { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .step-item { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .step-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+  /* CONTACT */
+  #contact-section { background: var(--text); border-radius: 24px; max-width: 1200px; margin: 0 auto; padding: 80px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  #contact-section .section-eyebrow { color: var(--teal); }
+  #contact-section .section-title { color: white; }
+  #contact-section .section-sub { color: rgba(255,255,255,0.6); margin-bottom: 0; }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 22px; text-decoration: none; color: white; transition: all 0.2s; }
+  .contact-link:hover { background: rgba(168,85,247,0.2); border-color: var(--purple); }
+  .contact-link-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-link-text .label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px; }
+  .contact-link-text .value { font-size: 14px; font-weight: 500; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 40px 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 80px; }
+  footer span { color: var(--purple); font-weight: 600; }
+
+  .divider { max-width: 1200px; margin: 0 auto; height: 1px; background: var(--border); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GrowthMinds <span>by Carolina Rabstein</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#dashboards">Dashboards</a>
+    <a href="#markets">Markets</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Growth as a Service</div>
+      <h1>Designing <em>Revenue Systems</em> for High-Growth Products</h1>
+      <p class="hero-sub">I help B2B companies unlock sustainable growth through data-driven strategy, structured pipelines, and marketing operations that actually convert.</p>
+      <div class="hero-actions">
+        <a href="#dashboards" class="btn-primary">View Dashboards →</a>
+        <a href="#contact" class="btn-secondary">Get in touch</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-value">8+</div><div class="stat-label">Years in Growth Marketing</div></div>
+        <div><div class="stat-value">5x</div><div class="stat-label">Average Marketing ROI</div></div>
+        <div><div class="stat-value">3</div><div class="stat-label">Market Verticals</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div style="padding: 0 48px 100px;">
+  <div id="about">
+    <div class="about-text">
+      <span class="about-tag">About</span>
+      <h2>Growth strategist with 8 years unlocking revenue potential</h2>
+      <p>I'm Carolina Rabstein, founder of GrowthMinds — a Growth as a Service consultancy designed to unblock company growth through a proprietary methodology and entrepreneurial mindset.</p>
+      <p>I've led Marketing and Sales operations at segment-leading startups, combining analysis and action to deliver personalized, market-aligned solutions.</p>
+      <div class="about-highlights">
+        <div class="highlight"><div class="highlight-dot"></div><p><strong>B2B:</strong> Leading a new approach to business growth, helping companies unlock their true potential with methodology and mindset.</p></div>
+        <div class="highlight"><div class="highlight-dot"></div><p><strong>B2C:</strong> Empowering professionals to think strategically, making decisions with confidence and long-term vision.</p></div>
+        <div class="highlight"><div class="highlight-dot"></div><p><strong>Data-driven:</strong> Every strategy backed by structured dashboards, clear KPIs, and continuous performance tracking.</p></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="name">Carolina Rabstein</div>
+      <div class="role">Founder & Growth Strategist — GrowthMinds</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px;">Specialist in Growth Marketing with experience at segment-leading startups across Latin America.</p>
+      <div class="companies">
+        <div class="company-tag">📊 Cortex Intelligence</div>
+        <div class="company-tag">🏥 Grupo DocPlanner</div>
+        <div class="company-tag">🎯 Bornlogic</div>
+        <div class="company-tag">🚀 GrowthMinds (Founder)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARDS -->
+<section id="dashboards">
+  <div class="section-eyebrow">Live Dashboards</div>
+  <div class="section-title">Revenue Intelligence Suite</div>
+  <p class="section-sub">A full stack of analytical dashboards built to track, understand and optimize every revenue-generating motion across Sales, Marketing and Business.</p>
+
+  <div class="dash-grid">
+    <a href="01_pipeline_vendas.html" target="_blank" class="dash-card">
+      <div class="dash-number">01 — Sales</div>
+      <div class="dash-title">Global Sales Pipeline</div>
+      <div class="dash-desc">Full pipeline visibility with conversion rates, deal status, cumulative won value and BANT loss analysis.</div>
+      <div class="dash-tags"><span class="tag">Pipeline</span><span class="tag">Conv. Rate</span><span class="tag">BANT</span><span class="tag teal">Live</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+    <a href="02_analise_vendedor.html" target="_blank" class="dash-card">
+      <div class="dash-number">02 — Sales</div>
+      <div class="dash-title">Sales Rep Analysis</div>
+      <div class="dash-desc">Individual performance per rep — KPIs, funnel, deals over time, sold solutions and cumulative won value.</div>
+      <div class="dash-tags"><span class="tag">Per Rep</span><span class="tag">Funnel</span><span class="tag">Solutions</span><span class="tag teal">Interactive</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+    <a href="03_demand_generation.html" target="_blank" class="dash-card">
+      <div class="dash-number">03 — Marketing</div>
+      <div class="dash-title">Demand Generation</div>
+      <div class="dash-desc">Full funnel from MQL to Won, with ROI by channel, CAC analysis and conversion rate tracking.</div>
+      <div class="dash-tags"><span class="tag">MQL/SQL</span><span class="tag">ROI</span><span class="tag">CAC</span><span class="tag teal">Live</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+    <a href="04_social_media.html" target="_blank" class="dash-card">
+      <div class="dash-number">04 — Marketing</div>
+      <div class="dash-title">Social Media Performance</div>
+      <div class="dash-desc">LinkedIn and Instagram metrics side by side — reach, engagement rate, top content and audience insights.</div>
+      <div class="dash-tags"><span class="tag">LinkedIn</span><span class="tag">Instagram</span><span class="tag">Engagement</span><span class="tag teal">Live</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+    <a href="05_analise_negocio.html" target="_blank" class="dash-card">
+      <div class="dash-number">05 — Business</div>
+      <div class="dash-title">Business Analysis</div>
+      <div class="dash-desc">Revenue vs target, CAC over time, customer LTV, sales volume and ROI by department and BU.</div>
+      <div class="dash-tags"><span class="tag">Revenue</span><span class="tag">LTV</span><span class="tag">ROI</span><span class="tag teal">Live</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+    <a href="06_analise_ofertas.html" target="_blank" class="dash-card">
+      <div class="dash-number">06 — Operations</div>
+      <div class="dash-title">Offer Analysis</div>
+      <div class="dash-desc">ABC curve by solution, sold solutions per institution, region and channel breakdown.</div>
+      <div class="dash-tags"><span class="tag">ABC Curve</span><span class="tag">Channels</span><span class="tag">Regions</span><span class="tag teal">Live</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+    <a href="07_analise_parceiros.html" target="_blank" class="dash-card" style="grid-column: span 1;">
+      <div class="dash-number">07 — Operations</div>
+      <div class="dash-title">Partner Analysis</div>
+      <div class="dash-desc">Partner sales performance, value over time, solutions by region and cross-partner revenue comparison.</div>
+      <div class="dash-tags"><span class="tag">Partners</span><span class="tag">Revenue</span><span class="tag">Regions</span><span class="tag teal">Interactive</span></div>
+      <div class="dash-arrow"><span>Open dashboard</span><span>→</span></div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="section-eyebrow">Markets</div>
+  <div class="section-title">Where I operate</div>
+  <p class="section-sub">Deep expertise in high-velocity markets where data-driven growth strategy makes the biggest difference.</p>
+  <div class="markets-grid">
+    <div class="market-card">
+      <div class="market-icon">💳</div>
+      <div class="market-title">Fintech</div>
+      <div class="market-desc">Revenue systems for financial products — from acquisition funnels and CAC optimization to lifecycle marketing and retention strategies for high-churn environments.</div>
+      <span class="market-badge">Coming soon</span>
+    </div>
+    <div class="market-card">
+      <div class="market-icon">⚙️</div>
+      <div class="market-title">SaaS</div>
+      <div class="market-desc">Full-funnel demand generation, MQL to SQL pipeline architecture, product-led growth frameworks and churn reduction strategies tailored for B2B SaaS.</div>
+      <span class="market-badge">Coming soon</span>
+    </div>
+    <div class="market-card">
+      <div class="market-icon">📈</div>
+      <div class="market-title">Trading</div>
+      <div class="market-desc">Growth strategy for trading platforms — audience segmentation, performance marketing and conversion optimization in a highly regulated, competitive space.</div>
+      <span class="market-badge">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+  <div class="section-eyebrow">Methodology</div>
+  <div class="section-title">How GrowthMinds works</div>
+  <p class="section-sub">A three-stage journey designed to unblock company growth with methodology and mindset — from diagnosis to continuous performance tracking.</p>
+  <div class="method-steps">
+    <div class="method-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Diagnosis & Research</div>
+      <div class="step-desc">Deep dive into your product, marketing department, customer base and market to identify real growth blockers.</div>
+      <div class="step-items">
+        <div class="step-item">Product & service analysis</div>
+        <div class="step-item">Systemic area assessment</div>
+        <div class="step-item">Customer base study</div>
+        <div class="step-item">Lead base analysis</div>
+        <div class="step-item">Market research & GTM design</div>
+      </div>
+    </div>
+    <div class="method-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Priorities & Processes</div>
+      <div class="step-desc">Evaluate operational gaps against business OKRs. Propose data-backed priorities and build execution systems.</div>
+      <div class="step-items">
+        <div class="step-item">Gap vs OKR assessment</div>
+        <div class="step-item">Priority group definition</div>
+        <div class="step-item">KPI framework setup</div>
+        <div class="step-item">Workflow & tool organization</div>
+        <div class="step-item">Ownership assignment</div>
+      </div>
+    </div>
+    <div class="method-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Follow-up & Results</div>
+      <div class="step-desc">Continuous performance tracking across data and people — with structured reviews to maintain or reformulate strategy.</div>
+      <div class="step-items">
+        <div class="step-item">KPI performance monitoring</div>
+        <div class="step-item">Strategy maintenance or pivot</div>
+        <div class="step-item">Team delivery performance</div>
+        <div class="step-item">Dashboard-driven decisions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div style="padding: 0 48px 100px;" id="contact">
+  <div id="contact-section">
+    <div>
+      <div class="section-eyebrow">Contact</div>
+      <div class="section-title">Let's build your revenue system</div>
+      <p class="section-sub">Ready to unlock growth for your company? Let's talk about where you are and where you want to go.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:carolinarabsteinmonte@gmail.com" class="contact-link">
+        <div class="contact-link-icon" style="background:rgba(168,85,247,0.2);">✉️</div>
+        <div class="contact-link-text">
+          <div class="label">Email</div>
+          <div class="value">carolinarabsteinmonte@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://wa.me/5521972821327" target="_blank" class="contact-link">
+        <div class="contact-link-icon" style="background:rgba(0,212,200,0.15);">💬</div>
+        <div class="contact-link-text">
+          <div class="label">WhatsApp</div>
+          <div class="value">+55 21 97282-1327</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/carolinarabstein" target="_blank" class="contact-link">
+        <div class="contact-link-icon" style="background:rgba(0,119,181,0.2);">in</div>
+        <div class="contact-link-text">
+          <div class="label">LinkedIn</div>
+          <div class="value">Carolina Rabstein</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>GrowthMinds</span> · Designed by Carolina Rabstein · Unlocking growth with a methodology and mindset
+</footer>
+
+</body>
+</html>
